@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Study Desk Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Smart Study Desk</h1>
+    <p class="sub">Live proximity monitor for the Arduino Uno and HC-SR04 sensor</p>
+  </div>
+  <div class="controls">
+    <span id="conn" class="pill" data-state="off" role="status">Not connected</span>
+    <button id="btnDemo" class="btn ghost" type="button">Start demo</button>
+    <button id="btnConnect" class="btn primary" type="button">Connect Arduino</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section id="hero" class="hero" data-state="idle" aria-live="polite">
+    <div class="readout"><span id="dist">--</span><span class="unit">cm</span></div>
+    <p id="verdict" class="verdict">Waiting for data. Connect the Arduino or start the demo.</p>
+    <div class="ruler" id="ruler" aria-hidden="true">
+      <div class="zone"></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="limit"><span>25 cm limit</span></div>
+      <div class="marker" id="marker"></div>
+    </div>
+  </section>
+
+  <section class="panel hw">
+    <h2>Desk hardware</h2>
+    <ul class="devices">
+      <li id="devRed" class="dev"><i class="led red"></i><div><b>Red LED</b><small>Pin 13</small></div><span class="st">Off</span></li>
+      <li id="devYellow" class="dev"><i class="led yellow"></i><div><b>Yellow LED</b><small>Pin 12</small></div><span class="st">Off</span></li>
+      <li id="devBuzz" class="dev"><i class="led buzz"></i><div><b>Buzzer</b><small>Pin 11</small></div><span class="st">Off</span></li>
+    </ul>
+    <p class="note">HC-SR04 sensor: trigger on pin 9, echo on pin 10. The red LED and buzzer switch on at 25 cm or closer. Otherwise the yellow LED is on.</p>
+  </section>
+
+  <section class="stats">
+    <div><span>Closest</span><b id="sMin">--</b></div>
+    <div><span>Average</span><b id="sAvg">--</b></div>
+    <div><span>Alerts</span><b id="sAlerts">0</b></div>
+    <div><span>Time too close</span><b id="sClose">0:00</b></div>
+  </section>
+
+  <section class="panel chartbox">
+    <h2>Last 60 seconds</h2>
+    <canvas id="chart" aria-label="Distance over the last 60 seconds"></canvas>
+  </section>
+
+  <section class="panel logbox">
+    <h2>Event log</h2>
+    <ol id="log" class="log"><li class="empty">Events appear here when the desk state changes.</li></ol>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
